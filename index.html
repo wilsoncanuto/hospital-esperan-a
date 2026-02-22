@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Esperança | Vue.js</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- LOGIN -->
+  <div v-if="!logado" class="login-page">
+    <div class="login-header">
+      <h1>Hospital Esperança</h1>
+      <p>Sistema Interno</p>
+    </div>
+
+    <div class="login-container">
+      <div class="login-box">
+        <input v-model="login.user" placeholder="Usuário">
+        <input v-model="login.pass" type="password" placeholder="Senha">
+        <button @click="loginSistema">Entrar</button>
+      </div>
+    </div>
+
+    <div class="login-footer">© 2026 Hospital Esperança</div>
+  </div>
+
+  <!-- SISTEMA -->
+  <div v-else>
+
+    <header>🏥 Painel de Atendimento</header>
+
+    <div class="container">
+
+      <!-- CHAT -->
+      <div class="chat">
+        <h3>🤖 Triagem</h3>
+        <div class="messages">
+          <div v-for="(m,i) in mensagens" :key="i" :class="['msg', m.tipo]">
+            {{ m.texto }}
+          </div>
+        </div>
+
+        <div class="input-area">
+          <input v-model="entrada" @keyup.enter="enviar">
+          <button @click="enviar">Enviar</button>
+        </div>
+      </div>
+
+      <!-- LISTA -->
+      <div class="panel">
+        <h3>📋 Pacientes</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Senha</th>
+              <th>Nome</th>
+              <th>Prioridade</th>
+              <th>Sala</th>
+              <th>Médico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="p in pacientes" :key="p.senha">
+              <td>{{ p.senha }}</td>
+              <td>{{ p.nome }}</td>
+              <td :class="p.cl">{{ p.prioridade }}</td>
+              <td>{{ p.sala }}</td>
+              <td>{{ p.medico }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button class="btn-apagar" @click="apagarRegistros">
+          🗑 Apagar registros
+        </button>
+      </div>
+
+      <!-- CHAMADA -->
+      <div class="call-panel">
+        <h2>📺 Chamada</h2>
+        <div class="painel-senha">{{ painel.senha || '---' }}</div>
+        <div class="painel-nome">{{ painel.nome }}</div>
+        <div class="painel-info">{{ painel.sala }}</div>
+        <div class="painel-info">{{ painel.medico }}</div>
+        <button class="call" @click="chamarPaciente">🔊 Chamar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <audio id="som">
+    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg">
+  </audio>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

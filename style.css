@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial;background:#f4f7fb}
+.hidden{display:none}
+
+/* LOGIN */
+.login-page{min-height:100vh;display:flex;flex-direction:column}
+.login-header{background:linear-gradient(90deg,#006d77,#028090);color:#fff;padding:30px;text-align:center}
+.login-container{flex:1;display:flex;justify-content:center;align-items:center}
+.login-box{background:#fff;width:100%;max-width:380px;padding:30px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.login-box input,.login-box button{width:100%;padding:12px;margin-bottom:12px}
+.login-box button{background:#006d77;color:#fff;border:none;cursor:pointer}
+.login-footer{text-align:center;font-size:13px;color:#777;padding:15px}
+
+/* SYSTEM */
+header{background:#006d77;color:#fff;padding:15px;text-align:center}
+.container{display:flex;flex-wrap:wrap}
+.chat,.panel,.call-panel{padding:15px}
+
+/* CHAT */
+.chat{width:100%}
+.messages{background:#fff;height:220px;overflow:auto;padding:10px;border-radius:8px}
+.msg{margin:6px 0}
+.user{text-align:right;color:#006d77}
+.bot{color:#333}
+.input-area{display:flex;margin-top:8px}
+.input-area input{flex:1;padding:10px}
+.input-area button{padding:10px;background:#006d77;color:#fff;border:none}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px}
+th,td{border:1px solid #ccc;padding:8px;text-align:center}
+.leve{color:green;font-weight:bold}
+.media{color:orange;font-weight:bold}
+.grave{color:purple;font-weight:bold}
+
+.btn-apagar{
+  margin-top:8px;
+  width:100%;
+  background:#c62828;
+  color:#fff;
+  border:none;
+  padding:8px;
+}
+
+/* CALL PANEL */
+.call-panel{width:100%;background:#fff;border-radius:10px;text-align:center}
+.painel-senha{font-size:60px;font-weight:bold;color:#006d77}
+.painel-nome{font-size:22px}
+.painel-info{font-size:18px;margin-top:4px}
+button.call{background:#006d77;color:#fff;border:none;padding:12px;width:100%;margin-top:10px}
+
+@media(min-width:768px){
+.chat{width:35%}
+.panel{width:40%}
+.call-panel{width:25%}
+}
